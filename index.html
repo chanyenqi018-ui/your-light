@@ -2,171 +2,506 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Your Light · Small lights, shared gently</title>
-<meta name="description" content="Your Light is an iPhone app for one small thing a day. Gentle, private, in English, Bahasa Melayu and 简体中文.">
-<meta name="theme-color" content="#F7F6F3">
-<link rel="canonical" href="https://chanyenqi018-ui.github.io/your-light/">
-<link rel="icon" href="assets/your-light-icon-b1.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Light: Small Steps</title>
+<meta name="description" content="Your Light helps you move toward your dream, one small step at a time. Play Orbit Dash right here.">
+<meta name="theme-color" content="#070A1C">
+<link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta property="og:title" content="Your Light · Small lights, shared gently">
-<meta property="og:description" content="One small thing a day, together. Now on the App Store.">
+<meta property="og:title" content="Your Light: Small Steps">
+<meta property="og:description" content="Your Light helps you move toward your dream, one small step at a time. Play Orbit Dash right here.">
 <meta property="og:image" content="https://chanyenqi018-ui.github.io/your-light/assets/og.jpg">
 <meta property="og:url" content="https://chanyenqi018-ui.github.io/your-light/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Righteous&family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <style>
-:root{--blue:#33478F;--b2:#22316A;--peach:#F1A878;--cream:#FFF6E8;--canvas:#F7F6F3;--warm:#FFF1E8;--accent:#93532E;--ink:#18213A;--mute:#5E6880;
---serif:"Gelasio",Georgia,"Times New Roman",serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;
-background:
- radial-gradient(900px 600px at 88% -80px,rgba(241,168,120,.34),rgba(241,168,120,0) 70%),
- radial-gradient(800px 600px at -10% 18%,rgba(212,220,247,.75),rgba(212,220,247,0) 70%),
- linear-gradient(180deg,var(--canvas),var(--warm) 60%,var(--canvas))}
-img{display:block;max-width:100%}a{color:inherit}
-.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 22px}
-h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.015em;margin:0;color:var(--blue)}
-em{font-style:italic;color:var(--accent)}
-
-nav.top{display:flex;align-items:center;justify-content:space-between;padding:calc(18px + env(safe-area-inset-top)) 0 0}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-size:20px;font-weight:600;color:var(--blue)}
-.brand img{width:36px;height:36px;border-radius:10px;box-shadow:0 6px 16px rgba(34,49,106,.25)}
-nav.top .links{display:flex;gap:6px;align-items:center;font-size:14px}
-nav.top .links a{text-decoration:none;color:var(--mute);padding:8px 12px;border-radius:99px}
-nav.top .links a:hover{background:rgba(51,71,143,.07);color:var(--blue)}
-nav.top .links a.by{background:#fff;color:var(--blue);font-weight:600;box-shadow:0 0 0 1px rgba(51,71,143,.12)}
-
-.hero-grid{display:grid;gap:34px;padding:38px 0 40px;align-items:center}
-.eyebrow{display:inline-block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;font-weight:600}
-.hero h1{font-size:clamp(44px,12.5vw,84px);line-height:1.02}
-.hero p.sub{font-size:clamp(18px,4.6vw,22px);margin:20px 0 30px;color:var(--mute);max-width:30ch}
-.stores{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-.stores a.appstore img{height:54px;width:auto}
-.stores a.appstore{display:block;transition:transform .2s}.stores a.appstore:hover{transform:translateY(-2px)}
-.soon{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 20px 0 16px;border-radius:12px;border:1.5px dashed rgba(51,71,143,.28);background:rgba(255,255,255,.5);color:#8a92a6;cursor:default;user-select:none}
-.soon svg{width:24px;height:24px;fill:#a7aebf;flex:none}
-.soon small{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;line-height:1.1}
-.soon b{display:block;font-size:17px;font-weight:600;line-height:1.15}
-.note{font-size:13px;color:var(--mute);margin-top:16px}
-
-/* app screens, shown as soft cards */
-.screen{border-radius:30px;overflow:hidden;background:#fff;box-shadow:0 40px 70px -26px rgba(34,49,106,.38),0 10px 24px -10px rgba(34,49,106,.18),0 0 0 1px rgba(255,255,255,.9) inset,0 0 0 1px rgba(51,71,143,.08)}
-.screen img{width:100%;height:auto;aspect-ratio:1320/2868}
-.fan{position:relative;height:clamp(420px,112vw,640px);max-width:640px;margin:0 auto;width:100%}
-.fan .screen{position:absolute;width:44%;top:7%}
-.fan .s1{left:-3%;transform:rotate(-8deg);top:12%}
-.fan .s2{left:28%;width:46%;top:0;z-index:2}
-.fan .s3{right:-3%;transform:rotate(8deg);top:12%}
-.fan:before{content:"";position:absolute;left:50%;top:50%;width:90%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(241,168,120,.5),rgba(241,168,120,0))}
-
-.strip{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:8px 0 0;padding:0 0 10px}
-.strip span{font-size:14px;padding:9px 18px;border-radius:99px;background:rgba(255,255,255,.75);box-shadow:0 0 0 1px rgba(51,71,143,.1);color:var(--blue)}
-.strip span i{font-family:var(--serif);color:var(--accent)}
-
-.features{padding:40px 0 10px}
-.feature{display:grid;gap:26px;align-items:center;justify-items:center;padding:40px 0;text-align:center}
-.feature .copy{max-width:430px}
-.num{display:block;font-family:var(--serif);font-size:15px;letter-spacing:.2em;color:var(--accent);margin-bottom:12px}
-.feature h2{font-size:clamp(34px,9vw,54px);line-height:1.06}
-.feature p{font-size:19px;color:var(--mute);margin:14px 0 0}
-.feature .art{position:relative;width:100%;display:flex;justify-content:center}
-.feature .art:before{content:"";position:absolute;width:min(110%,520px);aspect-ratio:1;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%)}
-.feature:nth-child(odd) .art:before{background:radial-gradient(closest-side,rgba(241,168,120,.45),rgba(241,168,120,0))}
-.feature:nth-child(even) .art:before{background:radial-gradient(closest-side,rgba(143,160,225,.34),rgba(143,160,225,0))}
-.feature .screen{position:relative;width:min(66%,270px)}
-.feature .copy{order:-1}
-
-.cta{margin:46px 0 0}
-.cta .panel{position:relative;overflow:hidden;text-align:center;padding:64px 22px 70px;border-radius:36px;
-background:radial-gradient(520px 340px at 50% 0,rgba(255,255,255,.7),rgba(255,255,255,0) 70%),linear-gradient(180deg,#FFE9D6,#F8CFA9);box-shadow:0 30px 60px -30px rgba(147,83,46,.35),0 0 0 1px rgba(255,255,255,.7) inset}
-.cta img.ic{width:88px;height:88px;border-radius:22px;margin:0 auto 22px;box-shadow:0 16px 34px rgba(34,49,106,.3)}
-.cta h2{font-size:clamp(34px,8.5vw,56px);line-height:1.08}
-.cta p{color:#6b4a35;margin:12px 0 28px;font-size:18px}
-.cta .stores{justify-content:center}
-.cta .soon{background:rgba(255,255,255,.55)}
-
-footer{padding:40px 0 calc(34px + env(safe-area-inset-bottom));color:var(--mute);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
-footer a{text-decoration:none;color:var(--blue)}footer a:hover{text-decoration:underline}
-footer .l{display:flex;gap:20px;flex-wrap:wrap}
-
-@media(min-width:880px){
-.hero-grid{grid-template-columns:1.05fr .95fr;padding:64px 0 70px;gap:30px}
-.feature{grid-template-columns:1fr 1fr;gap:80px;padding:60px 0;text-align:left;justify-items:stretch}
-.feature .copy{justify-self:start}
-.feature:nth-child(even) .art{order:2}.feature:nth-child(even) .copy{order:1;justify-self:end}
-.feature .copy{order:0}
-.feature .screen{width:290px}
+:root{
+  --void:#070A1C;--night:#111522;--night-2:#1B2234;--night-3:#262F46;
+  --indigo:#33478F;--indigo-hi:#5068C8;--lavender:#D4DCF7;--moon:#F4F3EF;--muted:#9AA4BD;
+  --peach:#F1A878;--peach-hi:#FFD08A;--ember:#E07B4E;
+  --fact:#6EC1FF;--feeling:#FF7FA8;--guess:#C49BFF;
+  --line:rgba(212,220,247,.12);
+  --display:"Space Grotesk",-apple-system,system-ui,sans-serif;
+  --game:"Righteous","Space Grotesk",sans-serif;
+  --serif:"Instrument Serif","New York",Georgia,serif;
+  --mx:50%;--my:50%;
 }
-@media(max-width:560px){nav.top .links a:not(.by){display:none}}
-@media(prefers-reduced-motion:no-preference){
-.fan .s2{animation:float 8s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-10px)}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--void);overflow-x:clip}
+body{background:var(--void);color:var(--moon);font:17px/1.55 var(--display);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--peach);color:var(--void)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.accent{font-family:var(--serif);font-style:italic;font-weight:400;background:linear-gradient(100deg,var(--peach-hi),var(--peach) 45%,var(--ember));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.kicker{font:600 12px/1 var(--display);letter-spacing:.22em;text-transform:uppercase;color:var(--peach)}
+.kicker::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--peach);margin-right:10px;vertical-align:2px;box-shadow:0 0 12px var(--peach)}
+h1,h2,h3{font-weight:700;letter-spacing:-.035em;line-height:1}
+h2{font-size:clamp(38px,6vw,80px)}
+.lead{color:var(--muted);font-size:clamp(17px,1.6vw,20px);max-width:34em}
+
+/* ---------- background layers */
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+.aura{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(600px circle at var(--mx) var(--my),rgba(80,104,200,.16),transparent 60%)}
+.grain{position:fixed;inset:-50%;z-index:1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(3) infinite}
+@keyframes grain{50%{transform:translate(3%,-2%)}}
+main,header,footer{position:relative;z-index:2}
+
+/* ---------- HUD (the page is a game) */
+.hud{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:50;width:min(1160px,calc(100% - 24px));display:flex;align-items:center;gap:14px;padding:8px 8px 8px 14px;border-radius:999px;background:rgba(17,21,34,.62);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--line);box-shadow:0 10px 40px -10px rgba(0,0,0,.6)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;white-space:nowrap}
+.brand img{width:30px;height:30px;border-radius:8px}
+.lvl{flex:1;display:flex;align-items:center;gap:10px;min-width:0}
+.lvl b{font:400 15px var(--game);color:var(--peach-hi);white-space:nowrap}
+.bar{flex:1;height:8px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;max-width:260px}
+.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--indigo-hi),var(--peach));box-shadow:0 0 14px var(--peach);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.lvl small{color:var(--muted);font-size:13px;white-space:nowrap}
+.coins{display:flex;align-items:center;gap:6px;font:400 16px var(--game);padding:6px 12px;border-radius:999px;background:rgba(255,208,138,.08);border:1px solid rgba(255,208,138,.2)}
+.coin{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE9A8,#F5B940 55%,#C9861E);box-shadow:inset 0 -1px 0 rgba(0,0,0,.2)}
+.coins.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.2)}}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:600;white-space:nowrap;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.btn-hot{color:#2A160A;background:linear-gradient(180deg,#FFE2A6,#F6A96E);box-shadow:0 6px 0 #B35E33,0 14px 40px -8px rgba(241,168,120,.7)}
+.btn-hot:hover{box-shadow:0 6px 0 #B35E33,0 18px 60px -6px rgba(241,168,120,.95)}
+.btn-hot:active{transform:translateY(4px)!important;box-shadow:0 2px 0 #B35E33}
+.btn-ghost{border:1px solid rgba(212,220,247,.25);background:rgba(255,255,255,.03)}
+.btn-ghost:hover{border-color:var(--lavender);background:rgba(255,255,255,.07)}
+.hud .btn{min-height:42px;padding:0 18px;font-size:15px}
+.apple{width:17px;height:17px;fill:currentColor}
+
+/* toast */
+.toast{position:fixed;left:50%;top:84px;z-index:60;transform:translate(-50%,-20px) scale(.96);opacity:0;pointer-events:none;display:flex;align-items:center;gap:12px;padding:10px 18px 10px 10px;border-radius:999px;background:rgba(27,34,52,.92);border:1px solid rgba(255,208,138,.35);box-shadow:0 20px 60px -10px rgba(241,168,120,.45);transition:all .45s cubic-bezier(.2,.8,.2,1)}
+.toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
+.toast img{width:40px;height:40px;object-fit:contain}
+.toast b{font:400 17px var(--game);color:var(--peach-hi)}
+.toast span{color:var(--muted);font-size:14px;display:block}
+
+/* ---------- hero */
+.hero{min-height:100svh;display:flex;align-items:center;padding:120px 0 60px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center;width:100%}
+.hero h1{font-size:clamp(52px,8.4vw,124px);margin:22px 0 26px}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .06em .22em 0;margin-bottom:-.14em}
+.hero h1 .w>span{display:inline-block;transform:translateY(110%);animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rise{to{transform:none}}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.stage{position:relative;height:640px;perspective:1200px}
+.tilt{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .2s ease-out}
+.orb{position:absolute;left:50%;top:44%;width:440px;height:440px;margin:-220px 0 0 -220px;border-radius:50%;background:radial-gradient(circle,#FFF3DC 0%,#FFD08A 14%,rgba(241,168,120,.55) 34%,rgba(241,168,120,0) 68%);filter:blur(4px);animation:pulse 5s ease-in-out infinite;transform:translateZ(-120px)}
+@keyframes pulse{50%{transform:translateZ(-120px) scale(1.12);opacity:.85}}
+.ring{position:absolute;left:50%;top:44%;width:560px;height:180px;margin:-90px 0 0 -280px;border-radius:50%;border:2px solid rgba(255,208,138,.35);transform:translateZ(-60px) rotateX(70deg) rotateZ(-14deg);box-shadow:0 0 30px rgba(241,168,120,.25)}
+.phone{position:absolute;width:270px;border-radius:46px;padding:9px;background:linear-gradient(160deg,#2b3147,#0c0f1a);box-shadow:0 40px 80px -20px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08),inset 0 0 0 1px rgba(255,255,255,.05)}
+.phone img{border-radius:38px;width:100%}
+.stage .p1{left:2%;top:70px;transform:translateZ(20px) rotateZ(-8deg)}
+.stage .p2{right:0;top:10px;transform:translateZ(80px) rotateZ(5deg)}
+.stage .duck{position:absolute;width:170px;left:36%;bottom:-10px;transform:translateZ(150px);filter:drop-shadow(0 24px 30px rgba(0,0,0,.6));animation:bob 3.6s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -14px}}
+.scroll-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);color:var(--muted);font-size:12px;letter-spacing:.2em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:8px}
+.scroll-hint i{width:1px;height:40px;background:linear-gradient(var(--peach),transparent);animation:drip 1.8s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- marquee */
+.marquee{position:relative;z-index:2;border-block:1px solid var(--line);background:rgba(255,255,255,.02);overflow:hidden;padding:18px 0;transform:rotate(-1.5deg);margin:20px -20px}
+.track{display:flex;gap:44px;width:max-content;animation:slide 32s linear infinite;font:400 clamp(22px,3vw,34px) var(--game);white-space:nowrap}
+.track span{display:flex;align-items:center;gap:44px}
+.track span::after{content:"✦";color:var(--peach);font-size:.7em}
+.t-fact{color:var(--fact)}.t-feel{color:var(--feeling)}.t-guess{color:var(--guess)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------- play */
+.play{padding:140px 0 120px}
+.play .wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:60px;align-items:center}
+.play h2{margin:18px 0 22px}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:30px 0}
+.door{padding:16px 14px;border-radius:18px;border:1.5px solid;background:rgba(255,255,255,.03);transition:transform .3s,background .3s}
+.door:hover{transform:translateY(-4px);background:rgba(255,255,255,.07)}
+.door b{display:block;font:400 22px var(--game)}
+.door small{color:var(--muted);font-size:13px}
+.door.f{border-color:var(--fact)}.door.f b{color:var(--fact)}
+.door.e{border-color:var(--feeling)}.door.e b{color:var(--feeling)}
+.door.g{border-color:var(--guess)}.door.g b{color:var(--guess)}
+.missions{border-radius:24px;padding:20px;background:linear-gradient(180deg,rgba(38,47,70,.6),rgba(27,34,52,.4));border:1px solid var(--line)}
+.missions h3{font:400 18px var(--game);letter-spacing:0;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.missions h3 small{font:500 13px var(--display);color:var(--muted)}
+.m{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px;transition:opacity .3s}
+.m .chk{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid rgba(212,220,247,.3);display:grid;place-items:center;transition:all .4s cubic-bezier(.2,.8,.2,1)}
+.m .rw{margin-left:auto;font:400 14px var(--game);color:var(--peach-hi);white-space:nowrap}
+.m.done .chk{background:#38654F;border-color:#7FC6A0;transform:scale(1.1)}
+.m.done .chk::after{content:"";width:9px;height:5px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) translate(1px,-1px)}
+.m.done span{color:var(--muted);text-decoration:line-through}
+.console{position:relative;display:flex;justify-content:center}
+.console::before{content:"";position:absolute;inset:-60px;background:radial-gradient(circle,rgba(80,104,200,.35),transparent 65%);filter:blur(20px)}
+.device{position:relative;width:min(390px,100%);aspect-ratio:390/780;border-radius:54px;padding:12px;background:conic-gradient(from var(--ang,0deg),#FFD08A,#5068C8,#FF7FA8,#C49BFF,#6EC1FF,#FFD08A);animation:spin 6s linear infinite}
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--ang:360deg}}
+.device::after{content:"";position:absolute;inset:3px;border-radius:51px;background:#05070f;z-index:0}
+.screen{position:relative;z-index:1;width:100%;height:100%;border-radius:42px;overflow:hidden;background:#0b0d22}
+.screen iframe{width:100%;height:100%;border:0;display:block}
+.insert{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:30px;background:radial-gradient(circle at 50% 38%,rgba(241,168,120,.35),transparent 55%),linear-gradient(180deg,#1a1d4d,#0b0d22);transition:opacity .5s}
+.insert.gone{opacity:0;pointer-events:none}
+.insert img.logo{width:200px;filter:drop-shadow(0 10px 30px rgba(241,168,120,.5))}
+.insert .big{font:400 clamp(44px,6vw,60px)/.95 var(--game);background:linear-gradient(180deg,#FFF6E0,#F6A96E);-webkit-background-clip:text;background-clip:text;color:transparent}
+.insert p{color:var(--lavender);font-size:15px}
+.blink{animation:blink 1.2s steps(2) infinite;font:400 14px var(--game);letter-spacing:.2em;color:var(--peach-hi)}
+@keyframes blink{50%{opacity:.2}}
+.result{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:28px;background:rgba(7,10,28,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .4s}
+.result.show{opacity:1;pointer-events:auto}
+.result img{width:120px;animation:bob 3s ease-in-out infinite}
+.result .score{font:400 64px/1 var(--game);color:var(--peach-hi);text-shadow:0 0 30px rgba(241,168,120,.6)}
+.result p{color:var(--lavender);font-size:15px;max-width:16em}
+.result .row{display:flex;flex-direction:column;gap:10px;width:100%;max-width:260px;margin-top:6px}
+
+/* ---------- horizontal journey */
+.journey{position:relative;height:420vh}
+.sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.journey header{padding:0 20px;max-width:1200px;margin:0 auto 34px;width:100%}
+.lane{display:flex;gap:28px;padding:0 max(20px,calc((100vw - 1200px)/2));will-change:transform}
+.panel{flex:none;width:min(860px,86vw);height:min(560px,64vh);display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;padding:40px;border-radius:36px;position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(38,47,70,.75),rgba(17,21,34,.75));border:1px solid var(--line)}
+.panel::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(140deg,var(--c,var(--peach)),transparent 40%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.panel .num{font:400 15px var(--game);color:var(--c,var(--peach));letter-spacing:.1em}
+.panel h3{font-size:clamp(32px,4vw,54px);margin:14px 0 16px}
+.panel p{color:var(--muted);max-width:24em}
+.panel .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{padding:7px 13px;border-radius:999px;font-size:13px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--lavender)}
+.panel .shot{width:230px;height:100%;display:flex;align-items:center}
+.panel .shot .phone{position:relative;width:230px;border-radius:38px;padding:7px}
+.panel .shot .phone img{border-radius:32px}
+.panel .glow{position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,var(--c,var(--peach)),transparent 65%);opacity:.18}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:30px}
+.dots i{width:28px;height:4px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden;position:relative}
+.dots i b{position:absolute;inset:0;background:var(--peach);transform:scaleX(0);transform-origin:left}
+
+/* ---------- science */
+.science{padding:140px 0}
+.science .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+.card{position:relative;padding:30px;border-radius:28px;background:rgba(27,34,52,.6);border:1px solid var(--line);overflow:hidden;transform-style:preserve-3d;transition:transform .2s ease-out,border-color .3s}
+.card:hover{border-color:rgba(255,208,138,.4)}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--cx,50%) var(--cy,50%),rgba(255,208,138,.12),transparent 50%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::after{opacity:1}
+.card .big{font:400 58px/1 var(--game);color:var(--peach-hi);margin-bottom:18px}
+.card h3{font-size:22px;letter-spacing:-.01em;margin-bottom:10px;line-height:1.2}
+.card p{color:var(--muted);font-size:15px}
+.card cite{display:block;margin-top:18px;font-style:normal;font-size:13px;color:var(--peach)}
+.card cite a{text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- final */
+.final{position:relative;padding:160px 0 140px;text-align:center;overflow:hidden}
+.final .sun{position:absolute;left:50%;top:50%;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;background:radial-gradient(circle,rgba(255,208,138,.55),rgba(241,168,120,.18) 30%,transparent 62%);transform:scale(var(--sun,.4));transition:transform .2s linear;pointer-events:none}
+.final img.duck{width:190px;margin:0 auto 30px;position:relative;animation:bob 3.4s ease-in-out infinite;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+.final h2{position:relative;max-width:12em;margin:0 auto}
+.final .lead{position:relative;margin:22px auto 40px}
+.final .ctas{position:relative;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer a:hover{color:var(--moon)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- mobile */
+@media (max-width:900px){
+  .hud{gap:8px;padding:6px 6px 6px 10px}
+  .brand span,.lvl small{display:none}
+  .bar{max-width:none}
+  .hero{padding-top:100px}
+  .hero .wrap,.play .wrap{grid-template-columns:1fr}
+  .stage{height:470px;max-width:400px;margin:10px auto 0;width:100%}
+  .phone{width:200px;border-radius:36px;padding:7px}.phone img{border-radius:30px}
+  .stage .p1{left:0;top:50px}.stage .p2{right:0}
+  .stage .duck{width:120px;left:34%}
+  .orb{width:320px;height:320px;margin:-160px 0 0 -160px}
+  .ring{width:380px;height:120px;margin:-60px 0 0 -190px}
+  .play{padding:90px 0}
+  .play .console{order:-1}
+  .device{width:min(360px,100%)}
+  .journey{height:auto}
+  .sticky{position:relative;height:auto;padding:80px 0}
+  .lane{overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 10px;transform:none!important;scrollbar-width:none}
+  .lane::-webkit-scrollbar{display:none}
+  .panel{scroll-snap-align:center;grid-template-columns:1fr;height:auto;padding:28px;width:84vw}
+  .panel .shot{width:100%;justify-content:center}
+  .panel .shot .phone{width:200px}
+  .dots{display:none}
+  .science{padding:90px 0}
+  .science .grid{grid-template-columns:1fr}
+  .final{padding:110px 0}
+  .final .sun{width:600px;height:600px;margin:-300px 0 0 -300px}
+}
+@media (max-width:420px){.hud .btn{padding:0 14px}.hud .btn .lbl{display:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero h1 .w>span{transform:none}.rv{opacity:1;transform:none}
 }
 </style>
 </head>
 <body>
-<header class="hero">
-<div class="wrap">
-<nav class="top">
-<a class="brand" href="./"><img src="assets/your-light-icon-b1.png" alt="">Your Light</a>
-<div class="links"><a href="#features">Features</a><a href="support/">Support</a><a class="by" href="https://chanyenqi018-ui.github.io/">By Chris Chan ↗</a></div>
-</nav>
-<div class="hero-grid">
-<div>
-<span class="eyebrow">For iPhone</span>
-<h1>Small lights, <em>shared gently.</em></h1>
-<p class="sub">One small thing a day, together.</p>
-<div class="stores">
-<a class="appstore" href="https://apps.apple.com/app/your-light-small-steps/id6811325600" aria-label="Download Your Light on the App Store"><img src="assets/badges/download-on-the-app-store.svg" alt="Download on the App Store" width="162" height="54"></a>
-<span class="soon" role="img" aria-label="Google Play: coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17a1 1 0 0 0 1.5.9l14-8.5a1 1 0 0 0 0-1.8l-14-8.5A1 1 0 0 0 6 3.5z"/></svg><span><small>Android</small><b>Google Play: coming soon</b></span></span>
+<canvas id="stars"></canvas>
+<div class="aura"></div>
+<div class="grain"></div>
+
+<!-- HUD: the visitor levels up as they explore -->
+<div class="hud" role="banner">
+  <a class="brand" href="#top"><img src="assets/your-light-icon.png" alt=""><span>Your Light</span></a>
+  <div class="lvl" aria-label="Your progress on this page">
+    <b id="lvlNum">LV 1</b><div class="bar"><i id="expBar"></i></div><small id="expTxt">0 / 100 EXP</small>
+  </div>
+  <div class="coins" id="coins" aria-label="Coins"><span class="coin"></span><span id="coinNum">0</span></div>
+  <a class="btn btn-hot dl" href="https://apps.apple.com/app/id6811325600" data-mission="dl"><svg class="apple" viewBox="0 0 384 512"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span class="lbl">Get the app</span></a>
 </div>
-</div>
-<div class="fan" role="group" aria-label="Your Light app screens">
-<div class="screen s1"><img src="assets/screens/games.webp" alt="Games that teach" width="600" height="1304"></div>
-<div class="screen s2"><img src="assets/screens/small-things.webp" alt="One small thing, every day" width="600" height="1304"></div>
-<div class="screen s3"><img src="assets/screens/friends.webp" alt="Add a friend" width="600" height="1304"></div>
-</div>
-</div>
-<div class="strip"><span>Small <i>first.</i></span><span>Kind <i>always.</i></span><span>Private <i>by default.</i></span></div>
-</div>
+<div class="toast" id="toast" role="status" aria-live="polite"><img src="assets/still-star.webp" alt=""><div><b id="toastT">Level up!</b><span id="toastS"></span></div></div>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="kicker rv">Your Light · Small steps</div>
+      <h1 aria-label="Move toward your dream, one small step at a time.">
+        <span class="w"><span style="animation-delay:.05s">Move</span></span>
+        <span class="w"><span style="animation-delay:.12s">toward</span></span>
+        <span class="w"><span style="animation-delay:.19s">your</span></span>
+        <span class="w"><span style="animation-delay:.26s">dream,</span></span>
+        <span class="w"><span class="accent" style="animation-delay:.4s">one small step</span></span>
+        <span class="w"><span class="accent" style="animation-delay:.5s">at a time.</span></span>
+      </h1>
+      <p class="lead rv">One doable step a day. A game that trains your mind. Friends who cheer you on. Your Light makes the big things small, kindly.</p>
+      <div class="ctas rv">
+        <a class="btn btn-hot magnet" href="#play">▶&nbsp; Play Orbit Dash now</a>
+        <a class="btn btn-ghost magnet dl" href="https://apps.apple.com/app/id6811325600" data-mission="dl"><svg class="apple" viewBox="0 0 384 512"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>Download free</a>
+      </div>
+    </div>
+    <div class="stage" id="stage">
+      <div class="tilt" id="tilt">
+        <div class="orb"></div><div class="ring"></div>
+        <div class="phone p1"><img src="screens/duck-town.png" alt="Duck Town in Your Light"></div>
+        <div class="phone p2"><img src="screens/today.png" alt="Today's small step, done, earning a baby light"></div>
+        <img class="duck" src="assets/still-sage.webp" alt="Duck, the Your Light mascot">
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll to level up<i></i></div>
 </header>
 
-<main class="wrap features" id="features">
-<section class="feature"><div class="art"><div class="screen"><img src="assets/screens/small-things.webp" alt="One small thing, every day" loading="lazy" width="600" height="1304"></div></div>
-<div class="copy"><span class="num">01</span><h2>One small thing, <em>every day.</em></h2><p>A tiny step you can do right now.</p></div></section>
+<div class="marquee" aria-hidden="true"><div class="track">
+  <span class="t-fact">Fact</span><span class="t-feel">Feeling</span><span class="t-guess">Guess</span><span>One small step</span><span>Baby lights</span><span>Duck Town</span><span>Daily missions</span><span>Level up</span>
+  <span class="t-fact">Fact</span><span class="t-feel">Feeling</span><span class="t-guess">Guess</span><span>One small step</span><span>Baby lights</span><span>Duck Town</span><span>Daily missions</span><span>Level up</span>
+</div></div>
 
-<section class="feature"><div class="art"><div class="screen"><img src="assets/screens/games.webp" alt="Learn by playing" loading="lazy" width="600" height="1304"></div></div>
-<div class="copy"><span class="num">02</span><h2>Learn by <em>playing.</em></h2><p>Every lesson has a game.</p></div></section>
+<main>
+<section class="play" id="play" data-xp="play-seen">
+  <div class="wrap">
+    <div>
+      <div class="kicker rv">Play · right here</div>
+      <h2 class="rv">Fact, feeling <span class="accent">or guess?</span></h2>
+      <p class="lead rv">Fly your rocket through the right door. Orbit Dash trains one real skill: telling what happened from what you feel and what you fear. Swipe, or use your arrow keys.</p>
+      <div class="doors rv">
+        <div class="door f"><b>Fact</b><small>can be checked</small></div>
+        <div class="door e"><b>Feeling</b><small>inside you</small></div>
+        <div class="door g"><b>Guess</b><small>not sure yet</small></div>
+      </div>
+      <div class="missions rv" aria-label="Missions on this page">
+        <h3>Today's missions <small id="mCount">0 / 4</small></h3>
+        <div class="m" id="m-explore"><i class="chk"></i><span>Explore the page</span><em class="rw">+20 EXP</em></div>
+        <div class="m" id="m-play"><i class="chk"></i><span>Play one round</span><em class="rw">+50 EXP</em></div>
+        <div class="m" id="m-score"><i class="chk"></i><span>Score 1,000 points</span><em class="rw">+40 EXP</em></div>
+        <div class="m" id="m-dl"><i class="chk"></i><span>Get the app, keep your level</span><em class="rw">+100 EXP</em></div>
+      </div>
+    </div>
+    <div class="console rv">
+      <div class="device"><div class="screen">
+        <iframe id="game" title="Orbit Dash, playable" loading="lazy" allow="autoplay"></iframe>
+        <button class="insert" id="insert" aria-label="Start Orbit Dash">
+          <img class="logo" src="assets/still-star.webp" alt="">
+          <div class="big">Orbit<br>Dash</div>
+          <p>Free to play. Sound on for the full ride.</p>
+          <div class="blink">TAP TO START</div>
+        </button>
+        <div class="result" id="result" role="dialog" aria-label="Round over">
+          <img src="assets/still-sage.webp" alt="">
+          <div class="kicker" id="rKick">Round over</div>
+          <div class="score" id="rScore">0</div>
+          <p id="rMsg">Nice flying. In the app this round earns EXP, coins and today's baby light.</p>
+          <div class="row">
+            <a class="btn btn-hot dl" href="https://apps.apple.com/app/id6811325600" data-mission="dl">Keep my progress: get the app</a>
+            <button class="btn btn-ghost" id="again">Play again</button>
+          </div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</section>
 
-<section class="feature"><div class="art"><div class="screen"><img src="assets/screens/celebrate.webp" alt="Every step counts" loading="lazy" width="600" height="1304"></div></div>
-<div class="copy"><span class="num">03</span><h2>Every step <em>counts.</em></h2><p>Finish a chapter, earn baby lights.</p></div></section>
+<section class="journey" id="journey">
+  <div class="sticky">
+    <header>
+      <div class="kicker">Inside the app</div>
+      <h2 style="margin-top:16px">Every day, <span class="accent">a little brighter.</span></h2>
+    </header>
+    <div class="lane" id="lane">
+      <article class="panel" style="--c:#FFD08A"><div class="glow"></div>
+        <div><div class="num">01 · TODAY</div><h3>One small step a day.</h3><p>Wipe one small surface. Put one dish by the sink. A step you can do in a minute, and it earns you a baby light.</p>
+          <div class="chips"><span class="chip">One card a day</span><span class="chip">Baby lights</span><span class="chip">Missing a day never undoes progress</span></div></div>
+        <div class="shot"><div class="phone"><img src="screens/today.png" alt="Today screen" loading="lazy"></div></div></article>
+      <article class="panel" style="--c:#6EC1FF"><div class="glow"></div>
+        <div><div class="num">02 · MISSIONS</div><h3>Level up, gently.</h3><p>Daily missions earn EXP and coins. Hit score goals and watch your duck climb, level by level.</p>
+          <div class="chips"><span class="chip">EXP</span><span class="chip">Coins</span><span class="chip">Score goals</span></div></div>
+        <div class="shot"><div class="phone"><img src="screens/missions.png" alt="Today's missions screen" loading="lazy"></div></div></article>
+      <article class="panel" style="--c:#7FC6A0"><div class="glow"></div>
+        <div><div class="num">03 · DUCK TOWN</div><h3>A town to wander.</h3><p>Walk Duck around Central Park, open the phone for games, the shop and the map. It even dresses up for the season.</p>
+          <div class="chips"><span class="chip">Orbit Dash</span><span class="chip">Shop</span><span class="chip">Map</span></div></div>
+        <div class="shot"><div class="phone"><img src="screens/games.png" alt="Duck Town game phone" loading="lazy"></div></div></article>
+      <article class="panel" style="--c:#FF7FA8"><div class="glow"></div>
+        <div><div class="num">04 · FRIENDS</div><h3>Small things, together.</h3><p>Share a small win, cheer a friend's, duel them in Orbit Dash, and join the Small Steps Circle.</p>
+          <div class="chips"><span class="chip">Duel a friend</span><span class="chip">Global Match</span><span class="chip">Community</span></div></div>
+        <div class="shot"><div class="phone"><img src="screens/friends.png" alt="Friends screen" loading="lazy"></div></div></article>
+      <article class="panel" style="--c:#C49BFF"><div class="glow"></div>
+        <div><div class="num">05 · SUPER LIGHT</div><h3>What feels heavy? Let's make it smaller.</h3><p>Tell Super Light, your dream helper, one thing on your mind. It turns it into a few steps, and always ends with one you can do now.</p>
+          <div class="chips"><span class="chip">Add your dream</span><span class="chip">7-day free trial</span></div></div>
+        <div class="shot"><div class="phone"><img src="screens/your-light.png" alt="Super Light screen" loading="lazy"></div></div></article>
+    </div>
+    <div class="dots" id="dots"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+  </div>
+</section>
 
-<section class="feature"><div class="art"><div class="screen"><img src="assets/screens/your-light.webp" alt="Small moments, kept" loading="lazy" width="600" height="1304"></div></div>
-<div class="copy"><span class="num">04</span><h2>Small moments, <em>kept.</em></h2><p>See your week light up.</p></div></section>
+<section class="science" id="science" data-xp="science">
+  <div class="wrap">
+    <div class="kicker rv">Why small steps work</div>
+    <h2 class="rv" style="margin-top:16px">Built on <span class="accent">real science.</span></h2>
+    <div class="grid">
+      <div class="card rv tiltcard"><div class="big">01</div><h3>Progress fuels motivation</h3><p>Of everything that lifted people's mood and drive at work, making progress on meaningful work came first, even small progress.</p><cite><a href="https://hbr.org/2011/05/the-power-of-small-wins" target="_blank" rel="noopener">Amabile &amp; Kramer, 2011 · Harvard Business Review</a></cite></div>
+      <div class="card rv tiltcard"><div class="big">02</div><h3>A plan makes action likelier</h3><p>Deciding when and where you'll act ("if X, then I'll do Y") had a medium-to-large effect on reaching goals across 94 studies.</p><cite><a href="https://doi.org/10.1016/S0065-2601(06)38002-1" target="_blank" rel="noopener">Gollwitzer &amp; Sheeran, 2006 · Adv. Exp. Social Psychology</a></cite></div>
+      <div class="card rv tiltcard"><div class="big">03</div><h3>Missing a day is okay</h3><p>Missing one chance to do a new habit did not stop people from forming it. Repetition over time is what counts.</p><cite><a href="https://doi.org/10.1002/ejsp.674" target="_blank" rel="noopener">Lally et al., 2010 · European Journal of Social Psychology</a></cite></div>
+    </div>
+  </div>
+</section>
 
-<section class="feature"><div class="art"><div class="screen"><img src="assets/screens/languages.webp" alt="English, Bahasa Melayu and Chinese" loading="lazy" width="600" height="1304"></div></div>
-<div class="copy"><span class="num">05</span><h2>Speak <em>your language.</em></h2><p>English, Bahasa Melayu, 简体中文.</p></div></section>
-
-<section class="feature"><div class="art"><div class="screen"><img src="assets/screens/friends.webp" alt="Add a friend" loading="lazy" width="600" height="1304"></div></div>
-<div class="copy"><span class="num">06</span><h2>Better <em>together.</em></h2><p>Share small wins with people you trust.</p></div></section>
+<section class="final" id="download" data-xp="final">
+  <div class="sun" id="sun"></div>
+  <div class="wrap">
+    <img class="duck rv" src="assets/still-star.webp" alt="">
+    <h2 class="rv">Your dream starts <span class="accent">with one small step.</span></h2>
+    <p class="lead rv">Your Light helps you move toward your dream, one small step at a time. Free to start on iPhone.</p>
+    <div class="ctas rv">
+      <a class="btn btn-hot magnet dl" href="https://apps.apple.com/app/id6811325600" data-mission="dl"><svg class="apple" viewBox="0 0 384 512"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>Download on the App Store</a>
+      <a class="btn btn-ghost magnet" href="#play">Play one more round</a>
+    </div>
+  </div>
+</section>
 </main>
 
-<section class="cta"><div class="wrap"><div class="panel">
-<img class="ic" src="assets/your-light-icon-b1.png" alt="Your Light">
-<h2>Light one <em>small thing</em> today.</h2>
-<p>Now on the App Store.</p>
-<div class="stores">
-<a class="appstore" href="https://apps.apple.com/app/your-light-small-steps/id6811325600" aria-label="Download Your Light on the App Store"><img src="assets/badges/download-on-the-app-store.svg" alt="Download on the App Store" width="162" height="54"></a>
-<span class="soon" role="img" aria-label="Google Play: coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17a1 1 0 0 0 1.5.9l14-8.5a1 1 0 0 0 0-1.8l-14-8.5A1 1 0 0 0 6 3.5z"/></svg><span><small>Android</small><b>Google Play: coming soon</b></span></span>
-</div>
-</div></div></section>
+<footer><div class="wrap"><span>© 2026 Your Light</span><span><a href="privacy/">Privacy</a> · <a href="terms/">Terms</a> · <a href="support/">Support</a></span></div></footer>
 
-<footer><div class="wrap"><span>© 2026 Your Light · Product by <a href="https://chanyenqi018-ui.github.io/">Chris Chan</a></span>
-<span class="l"><a href="support/">Support</a><a href="privacy/">Privacy Policy</a><a href="terms/">Terms of Use</a><a href="https://chanyenqi018-ui.github.io/">Portfolio &amp; résumé</a><a href="mailto:chanyenqi018@gmail.com">chanyenqi018@gmail.com</a></span></div></footer>
+<script>
+(() => {
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = matchMedia('(pointer: fine)').matches;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const store = { get(k, d) { try { const v = localStorage.getItem('yl-' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('yl-' + k, JSON.stringify(v)); } catch (e) {} } };
+
+/* ---------- starfield with scroll warp */
+const cv = $('#stars'), cx = cv.getContext('2d');
+let W, H, DPR, stars = [], warp = 0, lastY = scrollY;
+function size() { DPR = Math.min(devicePixelRatio || 1, 2); W = cv.width = innerWidth * DPR; H = cv.height = innerHeight * DPR; cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px';
+  stars = Array.from({ length: Math.round(innerWidth * innerHeight / 5000) }, () => ({ x: (Math.random() - .5) * W, y: (Math.random() - .5) * H, z: Math.random() * W, c: Math.random() < .12 ? '255,208,138' : '212,220,247' })); }
+size(); addEventListener('resize', size);
+let px = 0, py = 0, tx = 0, ty = 0;
+function frame() {
+  const dy = scrollY - lastY; lastY = scrollY; warp += (Math.min(Math.abs(dy), 80) / 80 * 18 - warp) * .08;
+  px += (tx - px) * .05; py += (ty - py) * .05;
+  cx.clearRect(0, 0, W, H);
+  const sp = 0.6 + warp;
+  for (const s of stars) {
+    const pz = s.z; s.z -= sp * DPR; if (s.z < 1) { s.z = W; s.x = (Math.random() - .5) * W; s.y = (Math.random() - .5) * H; continue; }
+    const k = W * .5 / s.z, x = s.x * k + W / 2 + px * DPR * (1 - s.z / W) * 40, y = s.y * k + H / 2 + py * DPR * (1 - s.z / W) * 40;
+    const k2 = W * .5 / pz, x2 = s.x * k2 + W / 2, y2 = s.y * k2 + H / 2;
+    const a = Math.min(1, (1 - s.z / W) * 1.4), r = Math.max(.4, (1 - s.z / W) * 1.8) * DPR;
+    cx.strokeStyle = `rgba(${s.c},${a})`; cx.lineWidth = r; cx.beginPath(); cx.moveTo(x, y); cx.lineTo(warp > 1 ? x2 + (x - x2) * -warp * .15 : x + .1, warp > 1 ? y2 + (y - y2) * -warp * .15 : y + .1); cx.stroke();
+  }
+  if (!reduce) requestAnimationFrame(frame);
+}
+frame();
+
+/* ---------- cursor aura, hero tilt, magnetic buttons */
+addEventListener('pointermove', e => {
+  document.documentElement.style.setProperty('--mx', e.clientX + 'px'); document.documentElement.style.setProperty('--my', e.clientY + 'px');
+  tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5;
+  if (fine && !reduce) $('#tilt').style.transform = `rotateY(${tx * 16}deg) rotateX(${-ty * 12}deg)`;
+});
+if (fine && !reduce) $$('.magnet').forEach(b => {
+  b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px,${(e.clientY - r.top - r.height / 2) * .35}px)`; });
+  b.addEventListener('pointerleave', () => b.style.transform = '');
+});
+if (fine && !reduce) $$('.tiltcard').forEach(c => {
+  c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    c.style.setProperty('--cx', x * 100 + '%'); c.style.setProperty('--cy', y * 100 + '%'); c.style.transform = `perspective(800px) rotateY(${(x - .5) * 10}deg) rotateX(${(.5 - y) * 10}deg)`; });
+  c.addEventListener('pointerleave', () => c.style.transform = '');
+});
+
+/* ---------- reveal */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+$$('.rv').forEach(el => io.observe(el));
+
+/* ---------- the page is a game: EXP, levels, coins, missions */
+const LV = [0, 100, 250, 450];
+let xp = store.get('xp', 0), coins = store.get('coins', 0), done = store.get('done', {});
+function lvlOf(x) { let l = 1; for (let i = 1; i < LV.length; i++) if (x >= LV[i]) l = i + 1; return Math.min(l, LV.length); }
+function hud(anim) {
+  const l = lvlOf(xp), lo = LV[l - 1], hi = LV[l] ?? LV[LV.length - 1] + 200;
+  $('#lvlNum').textContent = 'LV ' + l; $('#expBar').style.width = Math.min(100, (xp - lo) / (hi - lo) * 100) + '%';
+  $('#expTxt').textContent = `${xp - lo} / ${hi - lo} EXP`; $('#coinNum').textContent = coins;
+  if (anim) { const c = $('#coins'); c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); }
+  const n = Object.keys(done).filter(k => ['explore', 'play', 'score', 'dl'].includes(k)).length; $('#mCount').textContent = n + ' / 4';
+  ['explore', 'play', 'score', 'dl'].forEach(k => $('#m-' + k).classList.toggle('done', !!done[k]));
+}
+let tt; function toast(t, s) { $('#toastT').textContent = t; $('#toastS').textContent = s; const el = $('#toast'); el.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('show'), 2600); }
+function gain(key, amount, coin, label) {
+  if (done[key]) return; done[key] = 1; const before = lvlOf(xp); xp += amount; coins += coin;
+  store.set('xp', xp); store.set('coins', coins); store.set('done', done); hud(true);
+  const after = lvlOf(xp);
+  if (after > before) toast('Level ' + after + '!', label + ' · +' + amount + ' EXP'); else toast('+' + amount + ' EXP', label);
+}
+hud(false);
+// scroll milestones
+const sections = { 'play-seen': ['Found the game', 10, 2], science: ['Read the science', 10, 2], final: ['Reached the end', 10, 2] };
+const so = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const k = e.target.dataset.xp, s = sections[k]; gain('s-' + k, s[1], s[2], s[0]);
+  if (done['s-play-seen'] && done['s-science']) gain('explore', 20, 5, 'Mission: explore the page'); }), { threshold: .35 });
+$$('[data-xp]').forEach(el => so.observe(el));
+$$('[data-mission="dl"]').forEach(a => a.addEventListener('click', () => gain('dl', 100, 20, 'Mission: get the app')));
+
+/* ---------- playable Orbit Dash */
+const frameEl = $('#game'), insert = $('#insert'), result = $('#result');
+insert.addEventListener('click', () => {
+  if (!frameEl.src) frameEl.src = 'play/orbit-dash.html';
+  insert.classList.add('gone'); frameEl.focus();
+});
+addEventListener('message', e => {
+  const d = e.data; if (!d || d.src !== 'orbit-dash') return;
+  if (d.type === 'start') result.classList.remove('show');
+  if (d.type === 'over') {
+    gain('play', 50, 10, 'Mission: play one round');
+    if (d.score >= 1000) gain('score', 40, 10, 'Mission: score 1,000');
+    $('#rScore').textContent = d.score.toLocaleString();
+    $('#rKick').textContent = d.score > 0 && d.score >= d.best ? 'New best!' : 'Round over';
+    $('#rMsg').textContent = d.score >= 1000 ? 'That is real skill. In the app, duel a friend or join a Global Match, and every first round of the day earns a baby light.' : 'Nice flying. In the app this round earns EXP, coins and today\'s baby light. You can also duel your friends.';
+    setTimeout(() => result.classList.add('show'), 700);
+  }
+});
+$('#again').addEventListener('click', () => { result.classList.remove('show'); frameEl.focus(); });
+
+/* ---------- horizontal journey (desktop) */
+const jr = $('#journey'), lane = $('#lane'), dots = $$('#dots b');
+function journey() {
+  if (innerWidth <= 900) return;
+  const r = jr.getBoundingClientRect(), total = jr.offsetHeight - innerHeight, p = Math.min(1, Math.max(0, -r.top / total));
+  const max = lane.scrollWidth - innerWidth; lane.style.transform = `translate3d(${-p * max}px,0,0)`;
+  dots.forEach((d, i) => { const seg = Math.min(1, Math.max(0, p * dots.length - i)); d.style.transform = `scaleX(${seg})`; });
+}
+/* ---------- final sun grows as you arrive */
+function sun() { const r = $('#download').getBoundingClientRect(), p = 1 - Math.min(1, Math.max(0, r.top / innerHeight)); $('#sun').style.setProperty('--sun', (.4 + p * .8).toFixed(3)); }
+addEventListener('scroll', () => { journey(); sun(); }, { passive: true }); addEventListener('resize', journey); journey(); sun();
+})();
+</script>
 </body>
 </html>
